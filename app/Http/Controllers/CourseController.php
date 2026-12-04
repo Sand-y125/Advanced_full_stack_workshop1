@@ -21,17 +21,37 @@ class CourseController extends Controller
     }
 
     public function index(Request $request)
-{
-    $user = $request->user();
+    {
+        $user = $request->user();
 
-    if ($user->role === 'admin') {
-        $courses = Course::latest()->paginate(10);
-    } else {
-        $courses = $user->courses()->latest()->paginate(10);
+        if ($user->role === 'admin') {
+            $courses = Course::latest()->paginate(10);
+        } else {
+            $courses = $user->courses()->latest()->paginate(10);
+        }
+
+        return view('courses.index', compact('courses'));
     }
 
-    return view('courses.index', compact('courses'));
-}
+    // Workshop 5: Course search functionality
+    public function search(Request $request)
+    {
+        $search = $request->query('search', '');
+        $user = $request->user();
+
+        if ($user->role === 'admin') {
+            $query = Course::query();
+        } else {
+            $query = $user->courses();
+        }
+
+        $courses = $query
+            ->where('name', 'LIKE', '%' . $search . '%')
+            ->latest()
+            ->get();
+
+        return response()->json($courses);
+    }
 
     public function create()
     {
@@ -39,55 +59,55 @@ class CourseController extends Controller
     }
 
     public function store(Request $request)
-{
-    $data = $request->validate($this->rules());
+    {
+        $data = $request->validate($this->rules());
 
-    $data['is_active'] = $request->boolean('is_active');
+        $data['is_active'] = $request->boolean('is_active');
 
-    $request->user()->courses()->create($data);
+        $request->user()->courses()->create($data);
 
-    return redirect()
-        ->route('courses.index')
-        ->with('success', 'Course created successfully.');
-}
+        return redirect()
+            ->route('courses.index')
+            ->with('success', 'Course created successfully.');
+    }
 
     public function show(Course $course)
-{
-    Gate::authorize('manage-course', $course);
+    {
+        Gate::authorize('manage-course', $course);
 
-    return view('courses.show', compact('course'));
-}
+        return view('courses.show', compact('course'));
+    }
 
     public function edit(Course $course)
-{
-    Gate::authorize('manage-course', $course);
+    {
+        Gate::authorize('manage-course', $course);
 
-    return view('courses.edit', compact('course'));
-}
+        return view('courses.edit', compact('course'));
+    }
 
     public function update(Request $request, Course $course)
-{
-    Gate::authorize('manage-course', $course);
+    {
+        Gate::authorize('manage-course', $course);
 
-    $data = $request->validate($this->rules());
+        $data = $request->validate($this->rules());
 
-    $data['is_active'] = $request->boolean('is_active');
+        $data['is_active'] = $request->boolean('is_active');
 
-    $course->update($data);
+        $course->update($data);
 
-    return redirect()
-        ->route('courses.index')
-        ->with('success', 'Course updated successfully.');
-}
+        return redirect()
+            ->route('courses.index')
+            ->with('success', 'Course updated successfully.');
+    }
 
     public function destroy(Course $course)
-{
-    Gate::authorize('manage-course', $course);
+    {
+        Gate::authorize('manage-course', $course);
 
-    $course->delete();
+        $course->delete();
 
-    return redirect()
-        ->route('courses.index')
-        ->with('success', 'Course deleted successfully.');
-}
+        return redirect()
+            ->route('courses.index')
+            ->with('success', 'Course deleted successfully.');
+    }
 }
