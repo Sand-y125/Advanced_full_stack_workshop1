@@ -9,20 +9,22 @@
 
     <title>{{ $title }} | Training Institute</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="d-flex flex-column min-vh-100">
+<body class="min-h-screen flex flex-col bg-gray-100 text-gray-800">
+
     <x-navbar />
 
-    <main class="container flex-grow-1">
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
         <x-alert />
 
         @if ($errors->any())
-            <div class="alert alert-danger">
+            <div class="bg-red-50 border border-red-200 text-red-700 rounded-lg p-4 mb-4">
                 <strong>Please fix the following errors:</strong>
-                <ul class="mb-0 mt-2">
+
+                <ul class="list-disc pl-5 mt-2">
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
                     @endforeach
@@ -31,8 +33,10 @@
         @endif
 
         {{ $slot }}
+
     </main>
 
     <x-footer />
+
 </body>
 </html>

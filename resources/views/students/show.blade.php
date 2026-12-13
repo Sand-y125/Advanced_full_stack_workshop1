@@ -1,36 +1,103 @@
 <x-layouts.app title="Student Details">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1>Student Details</h1>
+    <div class="w-full max-w-3xl mx-auto">
 
-        <div>
-            <a href="{{ route('students.edit', $student) }}" class="btn btn-warning">Edit</a>
-            <a href="{{ route('students.index') }}" class="btn btn-secondary">Back</a>
+        <div class="flex flex-col sm:flex-row sm:justify-between
+                    sm:items-center gap-4 mb-6">
+
+            <h1 class="text-2xl font-bold text-gray-800">
+                Student Details
+            </h1>
+
+            <div class="flex flex-col sm:flex-row gap-2">
+
+                <a href="{{ route('students.edit', $student) }}"
+                   class="bg-blue-600 text-white px-4 py-2 rounded-md
+                          hover:bg-blue-700 text-center">
+                    Edit
+                </a>
+
+                <a href="{{ route('students.index') }}"
+                   class="bg-gray-200 text-gray-700 px-4 py-2 rounded-md
+                          hover:bg-gray-300 text-center">
+                    Back
+                </a>
+
+            </div>
+
         </div>
-    </div>
 
-    <div class="card">
-        <div class="card-body">
-            <dl class="row mb-0">
-                <dt class="col-sm-3">Name</dt>
-                <dd class="col-sm-9">{{ $student->name }}</dd>
+        <div class="bg-white border border-gray-200 rounded-lg
+                    shadow-sm p-4 sm:p-6">
 
-                <dt class="col-sm-3">Email</dt>
-                <dd class="col-sm-9">{{ $student->email }}</dd>
+            <dl class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-                <dt class="col-sm-3">Phone</dt>
-                <dd class="col-sm-9">{{ $student->phone }}</dd>
+                <div>
+                    <dt class="text-sm font-medium text-gray-500">
+                        Name
+                    </dt>
 
-                <dt class="col-sm-3">Address</dt>
-                <dd class="col-sm-9">{{ $student->address }}</dd>
+                    <dd class="mt-1 font-semibold text-gray-800 break-words">
+                        {{ $student->name }}
+                    </dd>
+                </div>
 
-                <dt class="col-sm-3">Date of Birth</dt>
-                <dd class="col-sm-9">{{ $student->date_of_birth->format('d M Y') }}</dd>
+                <div>
+                    <dt class="text-sm font-medium text-gray-500">
+                        Email
+                    </dt>
 
-                <dt class="col-sm-3">Age</dt>
-                <dd class="col-sm-9">{{ $student->age ?? 'Not available' }}</dd>
+                    <dd class="mt-1 font-semibold text-gray-800 break-words">
+                        {{ $student->email }}
+                    </dd>
+                </div>
+
+                <div>
+                    <dt class="text-sm font-medium text-gray-500">
+                        Phone
+                    </dt>
+
+                    <dd class="mt-1 font-semibold text-gray-800">
+                        {{ $student->phone }}
+                    </dd>
+                </div>
+
+                <div>
+                    <dt class="text-sm font-medium text-gray-500">
+                        Date of Birth
+                    </dt>
+
+                    <dd class="mt-1 font-semibold text-gray-800">
+                        {{ $student->date_of_birth->format('d M Y') }}
+                    </dd>
+                </div>
+
+                <div>
+                    <dt class="text-sm font-medium text-gray-500">
+                        Age
+                    </dt>
+
+                    <dd class="mt-1 font-semibold text-gray-800">
+                        {{ $student->age ?? 'Not available' }}
+                    </dd>
+                </div>
+
+                <div class="md:col-span-2 border-t border-gray-200 pt-4">
+
+                    <dt class="text-sm font-medium text-gray-500">
+                        Address
+                    </dt>
+
+                    <dd class="mt-2 text-gray-800 leading-relaxed break-words">
+                        {{ $student->address }}
+                    </dd>
+
+                </div>
+
             </dl>
+
         </div>
+
     </div>
 
 </x-layouts.app>
